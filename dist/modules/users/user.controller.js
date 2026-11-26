@@ -1,0 +1,26 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const user_service_js_1 = __importDefault(require("./user.service.js"));
+const validation_js_1 = require("../../common/middleware/validation.js");
+const authentication_js_1 = require("../../common/middleware/authentication.js");
+const user_validation_js_1 = require("./user.validation.js");
+const userRouter = (0, express_1.Router)();
+userRouter.get("/profile", authentication_js_1.authentication, user_service_js_1.default.getMyProfile);
+userRouter.patch("/profile", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.updateProfileSchema), user_service_js_1.default.updateProfile);
+userRouter.patch("/settings/privacy", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.updatePrivacySchema), user_service_js_1.default.updatePrivacy);
+userRouter.patch("/settings/password", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.updatePasswordSchema), user_service_js_1.default.updatePassword);
+userRouter.get("/search", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.searchUsersSchema), user_service_js_1.default.searchUsers);
+userRouter.get("/suggestions", authentication_js_1.authentication, user_service_js_1.default.suggestions);
+userRouter.get("/follow-requests", authentication_js_1.authentication, user_service_js_1.default.getFollowRequests);
+userRouter.patch("/follow-requests/:userId/accept", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.acceptFollowRequest);
+userRouter.delete("/follow-requests/:userId/reject", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.rejectFollowRequest);
+userRouter.post("/:userId/follow", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.follow);
+userRouter.delete("/:userId/follow", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.unfollow);
+userRouter.get("/:userId/followers", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.getFollowers);
+userRouter.get("/:userId/following", authentication_js_1.authentication, (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.getFollowing);
+userRouter.get("/:userId", (0, validation_js_1.Validation)(user_validation_js_1.getUserProfileSchema), user_service_js_1.default.getUserProfile);
+exports.default = userRouter;
